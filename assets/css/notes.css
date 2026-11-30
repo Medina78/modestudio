@@ -1,0 +1,1140 @@
+
+/* =========================================================
+   MODESTUDIO — STYLE NOTES
+   Korean Clean Editorial / Soft Pink / Fashion Diary
+   ========================================================= */
+
+:root {
+    --notes-pink: #e9b8c8;
+    --notes-pink-dark: #bd8299;
+    --notes-pink-light: #faedf1;
+    --notes-blush: #f7e4e9;
+    --notes-cream: #fffaf7;
+    --notes-ivory: #fdf8f3;
+    --notes-ink: #42363a;
+    --notes-muted: #95848a;
+    --notes-line: #ead9de;
+    --notes-white: #ffffff;
+}
+
+/* RESET */
+
+.ms-notes-page {
+    width: 100%;
+    overflow: hidden;
+    background: var(--notes-cream);
+    color: var(--notes-ink);
+    font-family: 'DM Sans', sans-serif;
+}
+
+.ms-notes-page *,
+.ms-notes-page *::before,
+.ms-notes-page *::after {
+    box-sizing: border-box;
+}
+
+.ms-notes-page img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ms-notes-page a {
+    text-decoration: none;
+}
+
+.ms-notes-page h1,
+.ms-notes-page h2,
+.ms-notes-page h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+}
+
+.ms-notes-page em {
+    color: var(--notes-pink-dark);
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   01 — HERO
+   ========================================================= */
+
+.notes-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 65px;
+    min-height: 640px;
+    padding: 75px 10%;
+    background:
+        radial-gradient(circle at 15% 20%, #fff 0, transparent 35%),
+        linear-gradient(125deg, #fff9f7, #f8e8ed);
+}
+
+.notes-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 560px;
+    animation: notesFadeUp .9s ease both;
+}
+
+.notes-eyebrow {
+    display: inline-block;
+    color: var(--notes-pink-dark);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    line-height: 1.8;
+}
+
+.notes-hero h1 {
+    margin: 23px 0;
+    color: var(--notes-ink);
+    font-size: clamp(52px, 6vw, 79px);
+    line-height: .99;
+    letter-spacing: -2px;
+}
+
+.notes-hero h1 em {
+    font-family: 'Playfair Display', serif;
+}
+
+.notes-hero-content > p {
+    max-width: 420px;
+    margin: 0 0 30px;
+    color: var(--notes-muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+.notes-hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 28px;
+    padding: 15px 22px;
+    background: var(--notes-pink-dark);
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    transition: .35s ease;
+}
+
+.notes-hero-button span {
+    font-size: 16px;
+    transition: transform .3s ease;
+}
+
+.notes-hero-button:hover {
+    background: var(--notes-ink);
+    transform: translateY(-4px);
+}
+
+.notes-hero-button:hover span {
+    transform: translate(4px, -3px);
+}
+
+.notes-hero-decoration {
+    position: absolute;
+    right: 5px;
+    bottom: -45px;
+    color: #dfafbf;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 85px;
+    animation: notesFloat 4s ease-in-out infinite;
+}
+
+.notes-hero-image {
+    position: relative;
+    height: 475px;
+    padding: 12px;
+    background: rgba(255,255,255,.65);
+    box-shadow: 0 25px 65px rgba(165,112,132,.12);
+    animation: notesFadeUp 1s .15s ease both;
+}
+
+.notes-hero-image img {
+    object-position: center;
+}
+
+.notes-image-caption {
+    position: absolute;
+    right: -18px;
+    bottom: 28px;
+    padding: 13px 18px;
+    background: white;
+    color: var(--notes-pink-dark);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.notes-hero-side {
+    position: absolute;
+    right: 25px;
+    top: 50%;
+    writing-mode: vertical-rl;
+    color: #bd99a5;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================================
+   02 — INTRO
+   ========================================================= */
+
+.notes-intro {
+    position: relative;
+    max-width: 790px;
+    margin: auto;
+    padding: 100px 35px 95px;
+    text-align: center;
+}
+
+.notes-intro h2 {
+    margin: 18px 0;
+    font-size: clamp(39px, 5vw, 58px);
+    line-height: 1.08;
+}
+
+.notes-intro > p {
+    max-width: 600px;
+    margin: auto;
+    color: var(--notes-muted);
+    font-size: 12px;
+    line-height: 2.1;
+}
+
+.notes-intro-flower {
+    display: block;
+    margin-top: 27px;
+    color: var(--notes-pink);
+    font-size: 27px;
+    animation: notesRotate 15s linear infinite;
+}
+
+
+/* =========================================================
+   SECTION HEADINGS
+   ========================================================= */
+
+.notes-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 25px;
+    margin-bottom: 38px;
+}
+
+.notes-section-heading h2,
+.notes-detail-heading h2,
+.notes-moodboard-heading h2,
+.notes-checklist-header h2 {
+    margin: 10px 0 0;
+    font-size: clamp(36px, 4vw, 50px);
+    line-height: 1.08;
+}
+
+.notes-heading-number {
+    padding-bottom: 8px;
+    color: var(--notes-muted);
+    font-size: 9px;
+    letter-spacing: 1.6px;
+}
+
+
+/* =========================================================
+   03 — FASHION RULES
+   ========================================================= */
+
+.notes-rules {
+    padding: 85px 10%;
+    background: var(--notes-ivory);
+}
+
+.notes-rules-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.notes-rule-card {
+    position: relative;
+    min-height: 275px;
+    padding: 27px 23px;
+    background: white;
+    border: 1px solid #f1e4e7;
+    transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.notes-rule-card:nth-child(even) {
+    background: #fcf1f4;
+    transform: translateY(16px);
+}
+
+.notes-rule-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 18px 35px rgba(177,124,145,.13);
+}
+
+.notes-card-number {
+    color: #c9a1af;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.notes-card-icon {
+    display: block;
+    margin: 22px 0 13px;
+    color: var(--notes-pink-dark);
+    font-size: 25px;
+    transition: transform .4s ease;
+}
+
+.notes-rule-card:hover .notes-card-icon {
+    transform: rotate(15deg) scale(1.15);
+}
+
+.notes-rule-card h3 {
+    margin: 0 0 10px;
+    font-size: 25px;
+    line-height: 1.05;
+}
+
+.notes-rule-card p {
+    margin: 0 0 20px;
+    color: var(--notes-muted);
+    font-size: 10px;
+    line-height: 1.9;
+}
+
+.notes-card-tag {
+    display: inline-block;
+    color: var(--notes-pink-dark);
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+
+/* =========================================================
+   04 — OUTFIT FORMULA
+   ========================================================= */
+
+.notes-formula {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    align-items: center;
+    gap: 85px;
+    padding: 105px 11%;
+    background: #fff;
+}
+
+.notes-formula-image {
+    position: relative;
+    height: 560px;
+    padding: 11px;
+    background: var(--notes-pink-light);
+}
+
+.notes-formula-image img {
+    object-position: center;
+}
+
+.notes-photo-label {
+    position: absolute;
+    left: -17px;
+    bottom: 35px;
+    padding: 13px 18px;
+    background: white;
+    color: var(--notes-pink-dark);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.notes-formula-content h2 {
+    margin: 15px 0;
+    font-size: clamp(42px, 5vw, 61px);
+    line-height: 1;
+}
+
+.notes-formula-content > p {
+    max-width: 450px;
+    margin-bottom: 30px;
+    color: var(--notes-muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+.notes-formula-list {
+    border-top: 1px solid var(--notes-line);
+}
+
+.notes-formula-item {
+    display: flex;
+    gap: 22px;
+    align-items: flex-start;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--notes-line);
+    transition: padding-left .3s ease;
+}
+
+.notes-formula-item:hover {
+    padding-left: 9px;
+}
+
+.notes-formula-item > span {
+    color: var(--notes-pink-dark);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+}
+
+.notes-formula-item strong {
+    color: var(--notes-ink);
+    font-size: 9px;
+    letter-spacing: 1.2px;
+}
+
+.notes-formula-item p {
+    margin: 7px 0 0;
+    color: var(--notes-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.notes-handwritten {
+    display: block;
+    margin-top: 26px;
+    color: var(--notes-pink-dark);
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-style: italic;
+}
+
+
+/* =========================================================
+   05 — FASHION FACTS
+   ========================================================= */
+
+.notes-facts {
+    padding: 85px 10%;
+    background: #f9edf1;
+}
+
+.notes-facts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.notes-fact-card {
+    position: relative;
+    min-height: 285px;
+    padding: 32px 29px;
+    background: rgba(255,255,255,.86);
+    border: 1px solid rgba(230,198,208,.6);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.notes-fact-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(174,122,142,.12);
+}
+
+.notes-fact-icon {
+    display: block;
+    margin-bottom: 23px;
+    color: var(--notes-pink-dark);
+    font-size: 27px;
+}
+
+.notes-fact-label {
+    color: var(--notes-pink-dark);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+}
+
+.notes-fact-card h3 {
+    margin: 12px 0;
+    font-size: 26px;
+    line-height: 1.1;
+}
+
+.notes-fact-card p {
+    margin: 0;
+    color: var(--notes-muted);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+
+/* =========================================================
+   06 — DETAIL EDIT
+   ========================================================= */
+
+.notes-detail {
+    padding: 95px 10%;
+    background: white;
+}
+
+.notes-detail-heading {
+    margin-bottom: 38px;
+    text-align: center;
+}
+
+.notes-detail-heading > p {
+    max-width: 430px;
+    margin: 15px auto 0;
+    color: var(--notes-muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.notes-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.notes-detail-card {
+    min-width: 0;
+}
+
+.notes-detail-image {
+    height: 370px;
+    overflow: hidden;
+    background: var(--notes-pink-light);
+}
+
+.notes-detail-image img {
+    transition: transform .7s cubic-bezier(.2,.7,.2,1);
+}
+
+.notes-detail-card:hover .notes-detail-image img {
+    transform: scale(1.07);
+}
+
+.notes-detail-card > span {
+    display: block;
+    margin-top: 19px;
+    color: var(--notes-pink-dark);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.notes-detail-card h3 {
+    margin: 8px 0 5px;
+    font-size: 28px;
+}
+
+.notes-detail-card p {
+    margin: 0;
+    color: var(--notes-muted);
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   07 — CHECKLIST
+   ========================================================= */
+
+.notes-checklist {
+    padding: 90px 20px;
+    background: #f9edf1;
+    text-align: center;
+}
+
+.notes-checklist-header {
+    margin-bottom: 35px;
+}
+
+.notes-checklist-header > p {
+    color: var(--notes-muted);
+    font-size: 12px;
+}
+
+.notes-checklist-paper {
+    max-width: 620px;
+    margin: auto;
+    padding: 36px 45px;
+    background: #fffdfb;
+    border: 1px solid #eddee2;
+    box-shadow: 8px 10px 0 rgba(209,166,181,.13);
+    text-align: left;
+    transform: rotate(-.4deg);
+    transition: transform .35s ease;
+}
+
+.notes-checklist-paper:hover {
+    transform: rotate(0deg);
+}
+
+.notes-checklist-title {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 19px;
+    margin-bottom: 14px;
+    border-bottom: 1px dashed var(--notes-line);
+    color: var(--notes-pink-dark);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.notes-check {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 0;
+    border-bottom: 1px solid #f4ebed;
+    color: var(--notes-ink);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.notes-check input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.notes-check-box {
+    position: relative;
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    border: 1px solid #d9a9b9;
+    background: white;
+    transition: .25s ease;
+}
+
+.notes-check input:checked + .notes-check-box {
+    background: var(--notes-pink-dark);
+    border-color: var(--notes-pink-dark);
+}
+
+.notes-check input:checked + .notes-check-box::after {
+    content: "✓";
+    position: absolute;
+    top: 0;
+    left: 4px;
+    color: white;
+    font-size: 12px;
+}
+
+.notes-check input:checked ~ span:last-child {
+    color: #b39da5;
+    text-decoration: line-through;
+}
+
+.notes-checklist-footer {
+    padding-top: 23px;
+    color: var(--notes-pink-dark);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-align: center;
+}
+
+
+/* =========================================================
+   08 — MOODBOARD
+   ========================================================= */
+
+.notes-moodboard {
+    padding: 95px 10%;
+    background: var(--notes-cream);
+}
+
+.notes-moodboard-heading {
+    margin-bottom: 38px;
+    text-align: center;
+}
+
+.notes-moodboard-heading > p {
+    color: var(--notes-muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.notes-moodboard-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    grid-template-rows: 280px 280px;
+    gap: 18px;
+}
+
+.notes-mood-image {
+    overflow: hidden;
+    background: var(--notes-pink-light);
+}
+
+.notes-mood-image img {
+    transition: transform .7s ease;
+}
+
+.notes-mood-image:hover img {
+    transform: scale(1.06);
+}
+
+.notes-mood-large {
+    grid-row: span 2;
+}
+
+.notes-mood-quote {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: #f6e5eb;
+    text-align: center;
+}
+
+.notes-mood-quote > span {
+    color: var(--notes-pink-dark);
+    font-size: 27px;
+}
+
+.notes-mood-quote p {
+    margin: 18px 0;
+    color: var(--notes-ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 31px;
+    line-height: 1.25;
+}
+
+.notes-mood-quote small {
+    color: var(--notes-pink-dark);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+
+
+/* =========================================================
+   09 — CATEGORIES
+   ========================================================= */
+
+.notes-categories {
+    padding: 85px 10%;
+    background: white;
+}
+
+.notes-category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.notes-category-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 185px;
+    padding: 23px;
+    color: var(--notes-ink);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.notes-category-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(150,105,125,.12);
+}
+
+.notes-category-card > span {
+    color: var(--notes-pink-dark);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.notes-category-card strong {
+    margin-top: 23px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.notes-category-card small {
+    margin-top: 7px;
+    color: var(--notes-muted);
+    font-size: 10px;
+}
+
+.notes-category-card i {
+    position: absolute;
+    right: 21px;
+    bottom: 23px;
+    color: var(--notes-pink-dark);
+    font-size: 20px;
+    font-style: normal;
+    transition: transform .3s ease;
+}
+
+.notes-category-card:hover i {
+    transform: translate(4px, -4px);
+}
+
+.notes-tone-rose { background: #f8e8ed; }
+.notes-tone-cream { background: #faf3ed; }
+.notes-tone-lilac { background: #f0ebf4; }
+.notes-tone-peach { background: #f9eee7; }
+.notes-tone-pink { background: #f6e3e9; }
+.notes-tone-sand { background: #f4eee7; }
+
+.notes-empty-message {
+    color: var(--notes-muted);
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   10 — CLOSING NOTE
+   ========================================================= */
+
+.notes-closing {
+    position: relative;
+    padding: 100px 20px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 0%, #fff 0, transparent 50%),
+        #f5e4e9;
+    text-align: center;
+}
+
+.notes-closing-star {
+    display: block;
+    margin-bottom: 15px;
+    color: var(--notes-pink-dark);
+    font-size: 30px;
+    animation: notesRotate 18s linear infinite;
+}
+
+.notes-closing h2 {
+    margin: 18px 0;
+    font-size: clamp(43px, 5vw, 64px);
+    line-height: 1.04;
+}
+
+.notes-closing > p {
+    max-width: 450px;
+    margin: 0 auto 27px;
+    color: var(--notes-muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+.notes-closing > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    padding: 14px 23px;
+    background: var(--notes-pink-dark);
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    transition: .3s ease;
+}
+
+.notes-closing > a:hover {
+    background: var(--notes-ink);
+    transform: translateY(-4px);
+}
+
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes notesFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes notesFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes notesRotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE — TABLET
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .notes-hero {
+        gap: 35px;
+        padding: 65px 7%;
+        min-height: 550px;
+    }
+
+    .notes-hero-image {
+        height: 410px;
+    }
+
+    .notes-rules,
+    .notes-facts,
+    .notes-detail,
+    .notes-moodboard,
+    .notes-categories {
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+
+    .notes-rules-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 20px;
+    }
+
+    .notes-rule-card:nth-child(even) {
+        transform: none;
+    }
+
+    .notes-formula {
+        gap: 40px;
+        padding: 80px 7%;
+    }
+
+    .notes-formula-image {
+        height: 460px;
+    }
+
+    .notes-detail-image {
+        height: 290px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+   ========================================================= */
+
+@media (max-width: 650px) {
+
+    .notes-hero {
+        grid-template-columns: 1fr;
+        gap: 38px;
+        padding: 65px 7% 55px;
+    }
+
+    .notes-hero h1 {
+        font-size: clamp(47px, 12vw, 64px);
+    }
+
+    .notes-hero-image {
+        height: 390px;
+        margin-right: 12px;
+    }
+
+    .notes-hero-side {
+        display: none;
+    }
+
+    .notes-hero-decoration {
+        right: 10px;
+        bottom: -25px;
+        font-size: 60px;
+    }
+
+    .notes-intro {
+        padding: 70px 8%;
+    }
+
+    .notes-intro h2 {
+        font-size: 43px;
+    }
+
+    .notes-rules,
+    .notes-facts,
+    .notes-detail,
+    .notes-moodboard,
+    .notes-categories {
+        padding: 65px 7%;
+    }
+
+    .notes-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .notes-section-heading h2,
+    .notes-detail-heading h2,
+    .notes-moodboard-heading h2,
+    .notes-checklist-header h2 {
+        font-size: 39px;
+    }
+
+    .notes-rules-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .notes-rule-card {
+        min-height: 280px;
+        padding: 20px 16px;
+    }
+
+    .notes-rule-card h3 {
+        font-size: 23px;
+    }
+
+    .notes-rule-card p {
+        font-size: 10px;
+    }
+
+    .notes-formula {
+        grid-template-columns: 1fr;
+        gap: 38px;
+        padding: 65px 7%;
+    }
+
+    .notes-formula-image {
+        height: 430px;
+        margin: 0 12px;
+    }
+
+    .notes-formula-content h2 {
+        font-size: 48px;
+    }
+
+    .notes-facts-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .notes-fact-card {
+        min-height: auto;
+        padding: 26px;
+    }
+
+    .notes-detail-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .notes-detail-image {
+        height: 420px;
+    }
+
+    .notes-checklist {
+        padding: 70px 7%;
+    }
+
+    .notes-checklist-paper {
+        padding: 25px 20px;
+    }
+
+    .notes-check {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .notes-moodboard-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 270px 210px 210px;
+        gap: 10px;
+    }
+
+    .notes-mood-large {
+        grid-column: span 2;
+        grid-row: auto;
+    }
+
+    .notes-mood-quote {
+        padding: 15px;
+    }
+
+    .notes-mood-quote p {
+        font-size: 23px;
+    }
+
+    .notes-category-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .notes-category-card {
+        min-height: 165px;
+        padding: 17px;
+    }
+
+    .notes-category-card strong {
+        font-size: 25px;
+    }
+
+    .notes-closing {
+        padding: 75px 22px;
+    }
+
+}
+
+
+/* =========================================================
+   EXTRA SMALL SCREENS
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+    .notes-rules-grid,
+    .notes-category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .notes-rule-card {
+        min-height: auto;
+    }
+
+    .notes-detail-image {
+        height: 350px;
+    }
+
+    .notes-hero-image {
+        height: 320px;
+    }
+
+}
+
+
+/* ACCESSIBILITY — REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .ms-notes-page *,
+    .ms-notes-page *::before,
+    .ms-notes-page *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

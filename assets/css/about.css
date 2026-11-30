@@ -1,0 +1,770 @@
+
+
+
+.ms-about-page {
+    --about-ink: #342d31;
+    --about-muted: #82777a;
+    --about-rose: #c9879e;
+    --about-rose-dark: #a96880;
+    --about-border: #e8cbd4;
+    --about-pink: #f8edf1;
+    --about-cream: #fcf8f5;
+
+    width: 100%;
+    overflow: hidden;
+    color: var(--about-ink);
+    background: #fffdfc;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.ms-about-page * {
+    box-sizing: border-box;
+}
+
+.ms-about-page h1,
+.ms-about-page h2,
+.ms-about-page h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+}
+
+.ms-about-page h1 em,
+.ms-about-page h2 em {
+    color: var(--about-rose);
+    font-weight: 500;
+}
+
+.ms-about-kicker {
+    display: block;
+    color: var(--about-rose-dark);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1.6;
+}
+
+
+
+
+.ms-about-hero {
+    padding: 28px 6.5% 22px;
+}
+
+.ms-about-topline,
+.ms-about-hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    color: var(--about-muted);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.ms-about-topline {
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--about-border);
+}
+
+.ms-about-hero-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 65px;
+    padding: 55px 0 45px;
+}
+
+.ms-about-hero-copy {
+    max-width: 440px;
+}
+
+.ms-about-hero-copy h1 {
+    margin: 18px 0;
+    font-size: clamp(48px, 6vw, 76px);
+    line-height: 0.98;
+    letter-spacing: -1.5px;
+}
+
+.ms-about-hero-copy p,
+.ms-about-story-content p,
+.ms-about-philosophy-copy p,
+.ms-about-final-card p {
+    color: var(--about-muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.ms-about-hero-copy p {
+    max-width: 360px;
+    margin: 0 0 25px;
+}
+
+.ms-about-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    min-height: 43px;
+    padding: 0 21px;
+    border: 1px solid var(--about-rose);
+    border-radius: 3px;
+    color: var(--about-rose-dark);
+    background: transparent;
+    text-decoration: none;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.ms-about-button:hover {
+    color: #fff;
+    background: var(--about-rose);
+}
+
+.ms-about-button span {
+    font-size: 15px;
+}
+
+.ms-about-hero-visual {
+    position: relative;
+    padding: 0 18px 18px 0;
+}
+
+.ms-about-hero-image {
+    height: 390px;
+    overflow: hidden;
+    background: var(--about-pink);
+}
+
+.ms-about-hero-image img,
+.ms-about-philosophy-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ms-about-image-caption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 12px 17px;
+    color: var(--about-ink);
+    background: var(--about-cream);
+    font-size: 9px;
+    letter-spacing: 1.4px;
+}
+
+.ms-about-image-star {
+    position: absolute;
+    top: 18px;
+    right: 0;
+    color: var(--about-rose);
+    font-size: 30px;
+}
+
+.ms-about-hero-bottom {
+    padding-top: 17px;
+    border-top: 1px solid var(--about-border);
+}
+
+
+
+
+.ms-about-story {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 65px;
+    align-items: center;
+    padding: 75px 12%;
+    background: var(--about-cream);
+}
+
+.ms-about-story-heading h2,
+.ms-about-philosophy-copy h2,
+.ms-about-final-card h2 {
+    margin: 15px 0 0;
+    font-size: clamp(34px, 4vw, 48px);
+    line-height: 1.08;
+}
+
+.ms-about-story-content p {
+    margin: 0 0 15px;
+}
+
+.ms-about-story-signature {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--about-rose-dark);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+
+
+
+.ms-about-philosophy {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+    padding: 80px 10%;
+}
+
+.ms-about-philosophy-image {
+    height: 350px;
+    overflow: hidden;
+    background: var(--about-pink);
+}
+
+.ms-about-philosophy-copy {
+    position: relative;
+    max-width: 430px;
+    padding: 15px 0;
+}
+
+.ms-about-philosophy-copy p {
+    margin-top: 20px;
+}
+
+.ms-about-philosophy-decoration {
+    display: block;
+    margin-top: 20px;
+    color: var(--about-rose);
+    font-size: 30px;
+}
+
+
+
+
+.ms-about-values {
+    padding: 65px 9%;
+    background: var(--about-pink);
+}
+
+.ms-about-values-heading {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.ms-about-values-heading h2 {
+    margin: 10px 0 0;
+    font-size: clamp(32px, 4vw, 43px);
+}
+
+.ms-about-values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.ms-about-value {
+    position: relative;
+    min-height: 175px;
+    padding: 24px;
+    border: 1px solid var(--about-border);
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.ms-about-value-number {
+    color: var(--about-rose-dark);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.ms-about-value-star {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+    color: var(--about-rose);
+    font-size: 19px;
+}
+
+.ms-about-value h3 {
+    margin: 20px 0 7px;
+    font-size: 27px;
+}
+
+.ms-about-value p {
+    margin: 0;
+    color: var(--about-muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+
+
+
+.ms-about-final {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch;
+    gap: 22px;
+    width: 100%;
+    max-width: 1120px;
+    margin: 65px auto;
+    padding: 0 30px;
+    box-sizing: border-box;
+}
+
+.ms-about-final-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 280px;
+    margin: 0;
+    padding: 32px;
+    border: 1px solid var(--about-border);
+    box-sizing: border-box;
+}
+
+.ms-about-vision-copy {
+    background: var(--about-cream);
+}
+
+.ms-about-closing {
+    background: var(--about-pink);
+}
+
+.ms-about-final-card h2 {
+    font-size: clamp(30px, 3.5vw, 42px);
+}
+
+.ms-about-final-card p {
+    max-width: 390px;
+    margin: 15px 0 20px;
+}
+
+.ms-about-closing-star {
+    position: absolute;
+    top: 23px;
+    right: 25px;
+    color: var(--about-rose);
+    font-size: 27px;
+}
+
+
+
+
+@media (max-width: 800px) {
+
+    .ms-about-hero-layout,
+    .ms-about-story,
+    .ms-about-philosophy {
+        gap: 35px;
+    }
+
+    .ms-about-hero-image {
+        height: 320px;
+    }
+
+    .ms-about-story,
+    .ms-about-philosophy {
+        padding: 60px 7%;
+    }
+
+    .ms-about-final {
+        gap: 15px;
+        padding: 0 22px;
+    }
+
+    .ms-about-final-card {
+        padding: 24px;
+    }
+
+}
+
+
+
+
+@media (max-width: 600px) {
+
+    .ms-about-hero {
+        padding: 22px 6% 18px;
+    }
+
+    .ms-about-topline,
+    .ms-about-hero-bottom {
+        font-size: 8px;
+        letter-spacing: 0.8px;
+    }
+
+    .ms-about-hero-layout,
+    .ms-about-story,
+    .ms-about-philosophy {
+        grid-template-columns: 1fr;
+    }
+
+    .ms-about-hero-layout {
+        padding: 40px 0 30px;
+    }
+
+    .ms-about-hero-image {
+        height: 300px;
+    }
+
+    .ms-about-story,
+    .ms-about-philosophy {
+        padding: 50px 7%;
+    }
+
+    .ms-about-philosophy-image {
+        height: 280px;
+    }
+
+    .ms-about-values {
+        padding: 50px 7%;
+    }
+
+    .ms-about-values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ms-about-value {
+        min-height: 145px;
+    }
+
+    .ms-about-final {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px;
+        margin: 45px auto;
+        padding: 0 12px;
+    }
+
+    .ms-about-final-card {
+        min-height: 250px;
+        padding: 16px 12px;
+    }
+
+    .ms-about-final-card h2 {
+        font-size: 27px;
+    }
+
+    .ms-about-final-card p {
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .ms-about-final-card .ms-about-button {
+        gap: 7px;
+        min-height: 38px;
+        padding: 0 9px;
+        font-size: 8px;
+        letter-spacing: 0.5px;
+    }
+
+    .ms-about-closing-star {
+        top: 12px;
+        right: 12px;
+        font-size: 20px;
+    }
+
+    .ms-about-story-heading h2,
+    .ms-about-philosophy-copy h2 {
+        font-size: 39px;
+    }
+
+}
+
+
+
+
+
+.ms-about-note {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 75px;
+    padding: 85px 11%;
+    background: #fcf8f5;
+}
+
+.ms-about-note-image {
+    position: relative;
+    height: 430px;
+    overflow: hidden;
+    background: #f8edf1;
+}
+
+.ms-about-note-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.ms-about-note-image-label {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    padding: 13px 18px;
+    background: #fffdfc;
+    color: #a96880;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.ms-about-note-copy {
+    max-width: 470px;
+}
+
+.ms-about-note-copy h2 {
+    margin: 17px 0;
+    font-size: clamp(38px, 4.5vw, 55px);
+    line-height: 1.05;
+}
+
+.ms-about-note-copy p {
+    color: var(--about-muted);
+    font-size: 13px;
+    line-height: 1.95;
+    margin-bottom: 15px;
+}
+
+
+
+
+.ms-about-world {
+    padding: 85px 9%;
+    background: #fffdfc;
+}
+
+.ms-about-world-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 35px;
+}
+
+.ms-about-world-heading h2 {
+    margin: 12px 0 0;
+    font-size: clamp(34px, 4vw, 48px);
+}
+
+.ms-about-world-heading > p {
+    max-width: 240px;
+    color: var(--about-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.ms-about-world-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 23px;
+}
+
+.ms-about-world-card {
+    min-width: 0;
+}
+
+.ms-about-world-image {
+    position: relative;
+    height: 340px;
+    overflow: hidden;
+    background: var(--about-pink);
+}
+
+.ms-about-world-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+.ms-about-world-card:hover .ms-about-world-image img {
+    transform: scale(1.045);
+}
+
+.ms-about-world-image > span {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 8px 11px;
+    background: #fffdfc;
+    color: var(--about-rose-dark);
+    font-size: 10px;
+}
+
+.ms-about-world-info {
+    padding: 19px 3px;
+    border-bottom: 1px solid var(--about-border);
+}
+
+.ms-about-world-info h3 {
+    margin: 0 0 8px;
+    font-size: 25px;
+}
+
+.ms-about-world-info p {
+    margin: 0;
+    color: var(--about-muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+
+
+
+.ms-about-quote {
+    position: relative;
+    padding: 85px 20px;
+    text-align: center;
+    background: #f8edf1;
+    overflow: hidden;
+}
+
+.ms-about-quote h2 {
+    margin: 20px auto;
+    font-size: clamp(34px, 5vw, 57px);
+    line-height: 1.15;
+}
+
+.ms-about-quote-credit {
+    display: block;
+    margin-top: 25px;
+    color: var(--about-rose-dark);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.ms-about-quote-star {
+    display: block;
+    margin-bottom: 15px;
+    color: var(--about-rose);
+    font-size: 28px;
+}
+
+
+
+
+@media (max-width: 800px) {
+    .ms-about-note {
+        gap: 35px;
+        padding: 65px 7%;
+    }
+
+    .ms-about-note-image {
+        height: 350px;
+    }
+
+    .ms-about-world {
+        padding: 65px 7%;
+    }
+
+    .ms-about-world-grid {
+        gap: 14px;
+    }
+
+    .ms-about-world-image {
+        height: 260px;
+    }
+}
+
+
+
+
+@media (max-width: 600px) {
+    .ms-about-note {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 50px 7%;
+    }
+
+    .ms-about-note-image {
+        height: 330px;
+    }
+
+    .ms-about-world {
+        padding: 55px 7%;
+    }
+
+    .ms-about-world-heading {
+        display: block;
+    }
+
+    .ms-about-world-heading > p {
+        margin-top: 12px;
+    }
+
+    .ms-about-world-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .ms-about-world-image {
+        height: 380px;
+    }
+
+    .ms-about-quote {
+        padding: 65px 18px;
+    }
+}
+
+/* ==================================================
+   MODESTUDIO — ABOUT IMAGE LAYOUT RESTORATION
+   Preserve original image containers and proportions
+   ================================================== */
+
+.ms-about-page .ms-about-hero-image,
+.ms-about-page .ms-about-philosophy-image,
+.ms-about-page .ms-about-note-image,
+.ms-about-page .ms-about-world-image {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.ms-about-page .ms-about-hero-image img,
+.ms-about-page .ms-about-philosophy-image img,
+.ms-about-page .ms-about-note-image img,
+.ms-about-page .ms-about-world-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: center center;
+}
+
+/* Keep the three editorial photos in one row */
+.ms-about-page .ms-about-world-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 23px;
+    width: 100%;
+}
+
+.ms-about-page .ms-about-world-card {
+    min-width: 0;
+    width: 100%;
+}
+
+/* Preserve the two final containers side by side */
+.ms-about-page .ms-about-final {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch;
+}
+
+/* Prevent images from overflowing their sections */
+.ms-about-page img {
+    max-width: 100%;
+}
+
+/* Responsive image layout */
+@media (max-width: 600px) {
+    .ms-about-page .ms-about-world-grid {
+        grid-template-columns: 1fr;
+    }
+}

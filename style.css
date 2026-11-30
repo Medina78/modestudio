@@ -1,0 +1,96 @@
+/*
+Theme Name: ModeStudio
+Theme URI: https://example.com/modestudio
+Author: ModeStudio
+Description: An elegant, animated fashion editorial WordPress theme with dynamic posts, categories, featured images and WordPress-managed navigation.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+Text Domain: modestudio
+*/
+
+:root {
+  --ms-ink: #201d1b;
+  --ms-muted: #77716c;
+  --ms-paper: #fbf8f3;
+  --ms-cream: #f2ece3;
+  --ms-rose: #d9aaa0;
+  --ms-rose-dark: #a96f67;
+  --ms-line: rgba(32,29,27,.13);
+  --ms-serif: "Cormorant Garamond", Georgia, serif;
+  --ms-sans: "DM Sans", Arial, sans-serif;
+}
+
+/* MODESTUDIO — FULL WIDTH HOME HERO */
+
+.ms-archive-page {
+    padding-top: 0 !important;
+    overflow-x: clip;
+}
+
+.ms-archive-page .ms-page-intro {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 100vw;
+    max-width: none;
+
+    margin: 0 0 75px;
+    padding: 75px clamp(25px, 9vw, 140px) 85px;
+
+    min-height: 390px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    background:
+        radial-gradient(circle at 85% 20%, rgba(255,255,255,.85), transparent 25%),
+        linear-gradient(115deg, #f5e9e5 0%, #f9f2ed 48%, #eee1dc 100%);
+
+    border-bottom: 1px solid rgba(90, 60, 50, .12);
+    box-sizing: border-box;
+}
+
+.ms-archive-page .ms-page-intro h1 {
+    max-width: 850px;
+    margin: 22px 0;
+    font-family: inherit;
+    font-size: clamp(46px, 5.5vw, 76px);
+    line-height: .98;
+    letter-spacing: -3px;
+    font-weight: 500;
+}
+
+.ms-archive-page .ms-page-intro h1 em {
+    color: #a66f68;
+    font-weight: 400;
+}
+
+.ms-archive-page .ms-page-intro p {
+    max-width: 450px;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #77706c;
+}
+
+.ms-archive-page .ms-page-intro .ms-kicker {
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    color: #a66f68;
+}
+
+@media (max-width: 768px) {
+    .ms-archive-page .ms-page-intro {
+        min-height: 330px;
+        padding: 65px 25px;
+    }
+
+    .ms-archive-page .ms-page-intro h1 {
+        font-size: clamp(42px, 10vw, 58px);
+        letter-spacing: -2px;
+    }
+}
