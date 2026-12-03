@@ -2054,7 +2054,6 @@ button {
 
 .ms-lookbook-title-wrap {
     max-width: 600px;
-    animation: msLookbookFade .9s ease both;
 }
 
 .ms-lookbook-small-note {
@@ -2112,7 +2111,6 @@ button {
     max-width: 550px;
     justify-self: end;
     padding: 0 17px 25px 0;
-    animation: msLookbookFade 1s ease both;
 }
 
 .ms-lookbook-hero-image {
@@ -2388,7 +2386,6 @@ button {
     background: #fffdfa;
     border: 1px solid var(--ms-line);
     transition: transform .4s ease, box-shadow .4s ease;
-    animation: msLookbookFade .8s ease both;
 }
 
 .ms-lookbook-card:hover {
@@ -2845,6 +2842,81 @@ button {
     }
 }
 
+/* =========================================
+   MODESTUDIO LOOKBOOK — PARALLAX HERO
+========================================= */
+
+.ms-lookbook-intro {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.ms-lookbook-hero-image {
+    position: relative;
+    overflow: hidden;
+}
+
+.ms-lookbook-hero-image img {
+    height: 120%;
+    min-height: 120%;
+    object-fit: cover;
+    will-change: transform;
+    transition: none !important;
+}
+
+/* =========================================
+   LOOKBOOK — FLOAT IN ON SCROLL
+========================================= */
+
+.ms-lookbook-page .ms-lookbook-reveal {
+    opacity: 0;
+    transform: translateY(42px);
+    transition:
+        opacity .9s ease,
+        transform .9s cubic-bezier(.22, 1, .36, 1);
+}
+
+.ms-lookbook-page .ms-lookbook-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Staggered cards */
+
+.ms-lookbook-page .ms-lookbook-card:nth-child(2) {
+    transition-delay: .12s;
+}
+
+.ms-lookbook-page .ms-lookbook-card:nth-child(3) {
+    transition-delay: .22s;
+}
+
+.ms-lookbook-page .ms-lookbook-card:nth-child(4) {
+    transition-delay: .32s;
+}
+
+.ms-lookbook-page .ms-lookbook-card:nth-child(5) {
+    transition-delay: .42s;
+}
+
+.ms-lookbook-page .ms-lookbook-card:nth-child(6) {
+    transition-delay: .52s;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .ms-lookbook-page .ms-lookbook-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .ms-lookbook-hero-image img {
+        transform: none !important;
+    }
+}
 
 /* ==========================================
    MODESTUDIO — NEW ELEGANT FOOTER
@@ -4813,4 +4885,186 @@ button {
 .ms-header-search button:hover {
     background: #e9b8c8;
     color: white;
+}
+/* =========================================
+   LOOKBOOK — FULL WIDTH PARALLAX HERO
+========================================= */
+
+.ms-lookbook-page .ms-lookbook-intro {
+    position: relative;
+    width: 100%;
+    min-height: 620px;
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background: #d9aaa0;
+    isolation: isolate;
+}
+
+.ms-lookbook-parallax-image {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.ms-lookbook-parallax-image img {
+    width: 100%;
+    height: 115%;
+    position: absolute;
+    top: -7%;
+    left: 0;
+    object-fit: cover;
+    object-position: center 45%;
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+}
+
+.ms-lookbook-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        90deg,
+        rgba(105, 56, 66, .66) 0%,
+        rgba(133, 76, 83, .42) 48%,
+        rgba(112, 65, 72, .16) 100%
+    );
+}
+
+.ms-lookbook-hero-content {
+    width: 100%;
+    min-height: 620px;
+    padding: 30px 7% 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #fffdfa;
+}
+
+.ms-lookbook-intro-top {
+    border-bottom: 1px solid rgba(255,255,255,.45);
+    padding-bottom: 17px;
+}
+
+.ms-lookbook-intro-top .ms-kicker,
+.ms-lookbook-edition {
+    color: #fffdfa;
+}
+
+.ms-lookbook-title-wrap {
+    max-width: 680px;
+    margin: 45px 0;
+}
+
+.ms-lookbook-small-note {
+    color: #fff4ef;
+}
+
+.ms-lookbook-title {
+    color: #fffdfa;
+    font-size: clamp(55px, 7vw, 88px);
+    line-height: 1.02;
+    letter-spacing: -2px;
+}
+
+.ms-lookbook-title em {
+    color: #f4c9cb;
+}
+
+.ms-lookbook-title-wrap > p {
+    color: rgba(255,253,250,.91);
+    max-width: 430px;
+}
+
+.ms-lookbook-hero-link {
+    color: #fffdfa;
+    border-color: rgba(255,255,255,.75);
+    background: rgba(255,255,255,.08);
+    backdrop-filter: blur(8px);
+}
+
+.ms-lookbook-hero-link:hover {
+    background: #fffdfa;
+    color: #98636a;
+}
+
+.ms-lookbook-hero-bottom {
+    border-top: 1px solid rgba(255,255,255,.45);
+    color: #fffdfa;
+}
+
+.ms-lookbook-hero-star {
+    top: 125px;
+    right: 7%;
+    color: #fff0e9;
+}
+
+/* HERO FLOAT IN */
+
+.ms-lookbook-page .ms-lookbook-intro-top,
+.ms-lookbook-page .ms-lookbook-title-wrap,
+.ms-lookbook-page .ms-lookbook-hero-bottom,
+.ms-lookbook-page .ms-lookbook-hero-star {
+    opacity: 0;
+    animation: msLookbookHeroFloat 1s ease forwards;
+}
+
+.ms-lookbook-page .ms-lookbook-title-wrap {
+    animation-delay: .2s;
+}
+
+.ms-lookbook-page .ms-lookbook-hero-bottom {
+    animation-delay: .4s;
+}
+
+.ms-lookbook-page .ms-lookbook-hero-star {
+    animation-delay: .55s;
+}
+
+@keyframes msLookbookHeroFloat {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE HERO */
+
+@media (max-width: 600px) {
+    .ms-lookbook-page .ms-lookbook-intro,
+    .ms-lookbook-page .ms-lookbook-hero-content {
+        min-height: 590px;
+    }
+
+    .ms-lookbook-hero-content {
+        padding: 25px 6% 20px;
+    }
+
+    .ms-lookbook-title {
+        font-size: clamp(48px, 12vw, 65px);
+    }
+
+    .ms-lookbook-hero-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(105,56,66,.72),
+            rgba(133,76,83,.35)
+        );
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ms-lookbook-page .ms-lookbook-intro-top,
+    .ms-lookbook-page .ms-lookbook-title-wrap,
+    .ms-lookbook-page .ms-lookbook-hero-bottom,
+    .ms-lookbook-page .ms-lookbook-hero-star {
+        opacity: 1;
+        animation: none;
+    }
 }

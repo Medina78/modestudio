@@ -170,6 +170,26 @@ function modestudio_assets() {
         );
     }
 
+        // JOURNAL PAGE CSS
+    if (
+        is_page( 'journal' ) ||
+        is_page_template( 'page-journal.php' )
+    ) {
+
+        $journal_path = $theme_path . '/assets/css/journal.css';
+
+        $journal_version = file_exists( $journal_path )
+            ? filemtime( $journal_path )
+            : '2.0.1';
+
+        wp_enqueue_style(
+            'modestudio-journal',
+            $theme_uri . '/assets/css/journal.css',
+            array( 'modestudio-main' ),
+            $journal_version
+        );
+    }
+
 
     // Main JavaScript
     $script_path = $theme_path . '/assets/js/main.js';
@@ -570,3 +590,157 @@ add_action(
     'template_redirect',
     'modestudio_handle_comment_delete'
 );
+
+
+/* =====================================================
+   MODESTUDIO — CUSTOM FASHION GALLERY
+===================================================== */
+
+function modestudio_register_gallery() {
+
+    $labels = array(
+        'name'               => 'ModeStudio Gallery',
+        'singular_name'      => 'Gallery Image',
+        'menu_name'          => 'ModeStudio Gallery',
+        'add_new'            => 'Add New Image',
+        'add_new_item'       => 'Add New Gallery Image',
+        'edit_item'          => 'Edit Gallery Image',
+        'new_item'           => 'New Gallery Image',
+        'view_item'          => 'View Gallery Image',
+        'search_items'       => 'Search Gallery',
+        'not_found'          => 'No gallery images found',
+        'not_found_in_trash' => 'No gallery images in trash',
+        'featured_image'     => 'Gallery Photograph',
+        'set_featured_image' => 'Choose Gallery Photograph',
+        'remove_featured_image' => 'Remove Photograph',
+        'use_featured_image' => 'Use as Gallery Photograph',
+    );
+
+    register_post_type('ms_gallery', array(
+        'labels'             => $labels,
+        'public'             => false,
+        'show_ui'            => true,
+        'show_in_menu'       => true,
+        'show_in_admin_bar'  => true,
+        'show_in_rest'       => true,
+        'menu_icon'          => 'dashicons-format-gallery',
+        'supports'           => array(
+            'title',
+            'thumbnail',
+            'excerpt',
+            'page-attributes'
+        ),
+        'has_archive'        => false,
+        'publicly_queryable' => false,
+        'exclude_from_search'=> true,
+    ));
+
+}
+
+add_action('init', 'modestudio_register_gallery');
+
+
+/* =========================================
+   MODESTUDIO ACCESSORIES ORDERS
+========================================= */
+
+add_action('init', function () {
+
+    register_post_type('ms_accessory_order', array(
+        'labels' => array(
+            'name' => 'Accessories Orders',
+            'singular_name' => 'Accessory Order',
+            'menu_name' => 'Accessories Orders',
+        ),
+        'public' => false,
+        'show_ui' => true,
+        'show_in_menu' => true,
+        'menu_icon' => 'dashicons-cart',
+        'supports' => array('title'),
+        'capability_type' => 'post',
+        'map_meta_cap' => true,
+    ));
+
+});
+
+add_action('wp_ajax_ms_place_accessory_order', 'ms_place_accessory_order');
+add_action('wp_ajax_nopriv_ms_place_accessory_order', 'ms_place_accessory_order');
+
+function ms_place_accessory_order() {
+
+    check_ajax_referer('ms_accessory_order_nonce', 'nonce');
+
+    $name = sanitize_text_field($_POST['name'] ?? '');
+    $address = sanitize_textarea_field($_POST['address'] ?? '');
+    $product = sanitize_text_field($_POST['product'] ?? '');
+    $quantity = absint($_POST['quantity'] ?? 0);
+    $payment = sanitize_text_field($_POST['payment'] ?? '');
+
+    $prices = array(
+        'The Silk Scarf' => 18,
+        'The Blush Belt' => 22,
+        'Classic Sunglasses' => 25,
+        'Minimalist Rings' => 16,
+        'The Elegant Watch' => 35,
+        'The Pearl Necklace' => 28,
+        'Boutique Accessory 01' => 24,
+        'Boutique Accessory 02' => 26,
+    );
+
+    if (
+        !$name ||
+        !$address ||
+        !$quantity ||
+        $quantity > 3 ||
+        !isset($prices[$product]) ||
+        !in_array($payment, array('Cash', 'Card'), true)
+    ) {
+        wp_send_json_error(array(
+            'message' => 'Please check your order details.'
+        ));
+    }
+
+    $total = $prices[$product] * $quantity;
+
+    $order_id = wp_insert_post(array(
+        'post_type' => 'ms_accessory_order',
+        'post_status' => 'private',
+        'post_title' => 'Order - ' . $product . ' - ' . $name,
+    ));
+
+    if (is_wp_error($order_id) || !$order_id) {
+        wp_send_json_error(array(
+            'message' => 'Could not save the order.'
+        ));
+    }
+
+    update_post_meta($order_id, 'ms_customer_name', $name);
+    update_post_meta($order_id, 'ms_customer_address', $address);
+    update_post_meta($order_id, 'ms_order_product', $product);
+    update_post_meta($order_id, 'ms_order_quantity', $quantity);
+    update_post_meta($order_id, 'ms_order_payment', $payment);
+    update_post_meta($order_id, 'ms_order_total', $total);
+    update_post_meta($order_id, 'ms_order_status', 'Received');
+
+    wp_send_json_success(array(
+        'order_id' => $order_id,
+        'product' => $product,
+        'quantity' => $quantity,
+        'total' => number_format($total, 2),
+        'payment' => $payment,
+    ));
+}
+
+add_action('wp_head', function () {
+    if (!is_page()) {
+        return;
+    }
+    ?>
+    <script>
+        window.msAccessoryOrder = {
+            ajaxUrl: <?php echo wp_json_encode(admin_url('admin-ajax.php')); ?>,
+            nonce: <?php echo wp_json_encode(wp_create_nonce('ms_accessory_order_nonce')); ?>
+        };
+    </script>
+    <?php
+});

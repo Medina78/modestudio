@@ -2,30 +2,55 @@
 <?php
 /* Template Name: Contact — Say Hello */
 get_header();
+
+$contact_images = get_template_directory_uri() . '/assets/images/modestudio_magazine_editorial/';
 ?>
 
 <main class="ms-contact-page" id="top">
 
-    <!-- CONTACT HERO -->
+    <!-- EDITORIAL PARALLAX HERO -->
     <section class="ms-contact-hero">
 
-        <div class="ms-contact-hero-inner">
-            <span class="ms-kicker">A LITTLE HELLO GOES A LONG WAY</span>
+        <div class="ms-contact-hero-background">
+            <img
+                src="<?php echo esc_url( $contact_images . 'mag01-editorial.jpg' ); ?>"
+                alt="ModeStudio magazine editorial"
+            >
+        </div>
 
-            <h1>Let's start a<br><em>conversation.</em></h1>
+        <div class="ms-contact-hero-overlay"></div>
+
+        <div class="ms-contact-hero-frame"></div>
+
+        <div class="ms-contact-hero-inner">
+
+            <span class="ms-kicker">MODESTUDIO · THE EDITORIAL EXPERIENCE</span>
+
+            <span class="ms-contact-hero-number">CHAPTER 04 — GET IN TOUCH</span>
+
+            <h1>
+                Let's start a<br>
+                <em>conversation.</em>
+            </h1>
 
             <p>
                 Have a question, an idea, or something lovely to share?
                 We'd be happy to hear from you.
             </p>
 
-            <span class="ms-contact-flower">✿</span>
+            <a href="#contact-form" class="ms-contact-hero-button">
+                SEND US A NOTE <span>↗</span>
+            </a>
+
         </div>
 
         <div class="ms-contact-hero-note">
-            <span>MODESTUDIO</span>
+            <span>MODESTUDIO®</span>
             <span>YOUR NOTE IS ALWAYS WELCOME ♡</span>
+            <span>EST. 2026</span>
         </div>
+
+        <span class="ms-contact-hero-side">A LITTLE HELLO GOES A LONG WAY</span>
 
     </section>
 
@@ -55,15 +80,18 @@ get_header();
 
             <div class="ms-contact-details">
                 <span>GET IN TOUCH</span>
-                <p>Messages are sent to the site administrator email
-                set in WordPress Settings → General.</p>
+            </div>
+
+            <div class="ms-contact-editorial-stamp">
+                <span>MS</span>
+                <small>A NOTE FROM YOU<br>MEANS A LOT TO US</small>
             </div>
 
         </div>
 
 
         <!-- CONTACT FORM -->
-        <div class="ms-contact-card">
+        <div class="ms-contact-card" id="contact-form">
 
             <div class="ms-contact-card-heading">
                 <span class="ms-kicker">SEND US A NOTE</span>
@@ -146,5 +174,72 @@ get_header();
     </section>
 
 </main>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const hero = document.querySelector('.ms-contact-hero');
+    const heroImage = document.querySelector('.ms-contact-hero-background img');
+
+    if (!hero || !heroImage) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduceMotion) return;
+
+    let ticking = false;
+
+    function updateContactParallax() {
+        const rect = hero.getBoundingClientRect();
+        const windowHeight = window.innerHeight;
+
+        if (rect.bottom > 0 && rect.top < windowHeight) {
+            const progress = (windowHeight - rect.top) / (windowHeight + rect.height);
+            const movement = (progress - 0.5) * 90;
+
+            heroImage.style.transform = 'translate3d(0, ' + movement + 'px, 0) scale(1.12)';
+        }
+
+        ticking = false;
+    }
+
+    window.addEventListener('scroll', function () {
+        if (!ticking) {
+            window.requestAnimationFrame(updateContactParallax);
+            ticking = true;
+        }
+    }, { passive: true });
+
+    updateContactParallax();
+
+
+    /* FLOAT-IN REVEAL */
+
+    const revealElements = document.querySelectorAll(
+        '.ms-contact-intro, .ms-contact-card, .ms-contact-small-note, .ms-contact-editorial-stamp'
+    );
+
+    revealElements.forEach(function (element) {
+        element.classList.add('ms-contact-reveal');
+    });
+
+    const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.12
+    });
+
+    revealElements.forEach(function (element) {
+        observer.observe(element);
+    });
+
+});
+</script>
 
 <?php get_footer(); ?>

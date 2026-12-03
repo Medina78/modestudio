@@ -8,50 +8,44 @@ get_header();
 
 <main class="ms-lookbook-page" id="top">
 
-    <!-- LOOKBOOK HERO -->
-    <section class="ms-lookbook-intro">
+    <!-- LOOKBOOK FULL WIDTH PARALLAX HERO -->
+<section class="ms-lookbook-intro">
+
+    <div class="ms-lookbook-parallax-image">
+        <img
+            src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/img01.jpg'); ?>"
+            alt="ModeStudio fashion editorial"
+        >
+    </div>
+
+    <div class="ms-lookbook-hero-overlay"></div>
+
+    <div class="ms-lookbook-hero-content">
 
         <div class="ms-lookbook-intro-top">
             <span class="ms-kicker">A VISUAL PLAYGROUND</span>
             <span class="ms-lookbook-edition">VOL. 01 / THE VISUAL EDIT</span>
         </div>
 
-        <div class="ms-lookbook-hero-layout">
+        <div class="ms-lookbook-title-wrap">
 
-            <div class="ms-lookbook-title-wrap">
-                <span class="ms-lookbook-small-note">STYLE • BEAUTY • INSPIRATION</span>
+            <span class="ms-lookbook-small-note">
+                STYLE • BEAUTY • INSPIRATION
+            </span>
 
-                <h1 class="ms-lookbook-title">
-                    The art of<br>
-                    getting <em>dressed.</em>
-                </h1>
+            <h1 class="ms-lookbook-title">
+                The art of<br>
+                getting <em>dressed.</em>
+            </h1>
 
-                <p>
-                    A collection of outfits, beautiful details and little
-                    moments of inspiration from the ModeStudio world.
-                </p>
+            <p>
+                A collection of outfits, beautiful details and little
+                moments of inspiration from the ModeStudio world.
+            </p>
 
-                <a class="ms-lookbook-hero-link" href="#lookbook-collection">
-                    EXPLORE THE LOOKBOOK <span>↗</span>
-                </a>
-            </div>
-
-            <div class="ms-lookbook-hero-image-wrap">
-
-                <div class="ms-lookbook-hero-image">
-                    <img
-                        src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/img01.jpg'); ?>"
-                        alt="ModeStudio fashion editorial"
-                    >
-                </div>
-
-                <span class="ms-lookbook-image-caption">
-                    A LITTLE STYLE INSPIRATION
-                </span>
-
-                <span class="ms-lookbook-hero-star">✳</span>
-
-            </div>
+            <a class="ms-lookbook-hero-link" href="#lookbook-collection">
+                EXPLORE THE LOOKBOOK <span>↗</span>
+            </a>
 
         </div>
 
@@ -60,8 +54,11 @@ get_header();
             <span>SCROLL TO DISCOVER ↓</span>
         </div>
 
-    </section>
+    </div>
 
+    <span class="ms-lookbook-hero-star">✳</span>
+
+</section>
 
     <!-- EDITORIAL INTRO -->
     <section class="ms-lookbook-editorial">

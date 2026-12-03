@@ -8,13 +8,38 @@ $notes_images = get_template_directory_uri() . '/assets/images/';
 
 <main class="ms-notes-page" id="top">
 
-    <!-- HERO -->
-    <section class="notes-hero">
+    <!-- FULL WIDTH PARALLAX HERO -->
+<section class="notes-hero">
+
+    <div class="notes-hero-background">
+        <img
+            src="<?php echo esc_url($notes_images . 'notes-hero.jpg'); ?>"
+            alt="ModeStudio fashion editorial"
+        >
+    </div>
+
+    <div class="notes-hero-overlay"></div>
+
+    <div class="notes-hero-inner">
+
+        <div class="notes-hero-top">
+            <span class="notes-eyebrow">
+                MODESTUDIO · THE STYLE EDIT
+            </span>
+
+            <span class="notes-hero-edition">
+                VOL. 01 / STYLE NOTES
+            </span>
+        </div>
+
         <div class="notes-hero-content">
-            <span class="notes-eyebrow">THE STYLE EDIT · 01</span>
+
+            <span class="notes-eyebrow">
+                A LITTLE GUIDE TO PERSONAL STYLE
+            </span>
 
             <h1>
-                Find your
+                Find your<br>
                 <em>feeling.</em>
             </h1>
 
@@ -25,45 +50,21 @@ $notes_images = get_template_directory_uri() . '/assets/images/';
             </p>
 
             <a href="#notes-rules" class="notes-hero-button">
-                Explore the guide <span>↗</span>
+                EXPLORE THE GUIDE <span>↗</span>
             </a>
+
         </div>
 
-        <div class="notes-hero-image">
-            <img
-                src="<?php echo esc_url($notes_images . 'notes-hero.jpg'); ?>"
-                alt="Soft pink Korean fashion outfit"
-            >
-
-            <span class="notes-image-caption">
-                A softer kind of style.
-            </span>
+        <div class="notes-hero-bottom">
+            <span>YOUR STYLE JOURNAL · EST. MMXXVI</span>
+            <span>SCROLL TO DISCOVER ↓</span>
         </div>
 
-        <div class="notes-hero-side">
-            <span>YOUR STYLE JOURNAL</span>
-            <span>EST. MMXXVI</span>
-        </div>
-    </section>
+    </div>
 
+    <span class="notes-hero-decoration">✳</span>
 
-    <!-- INTRO -->
-    <section class="notes-intro">
-        <span class="notes-eyebrow">A NOTE TO REMEMBER</span>
-
-        <h2>
-            Style is not about having more.
-            <em>It's about choosing well.</em>
-        </h2>
-
-        <p>
-            The best outfits are often the simplest ones.
-            Explore little details, thoughtful combinations
-            and timeless pieces that make getting dressed special.
-        </p>
-
-        <span class="notes-intro-flower">✿</span>
-    </section>
+</section>
 
 
     <!-- FASHION RULES -->

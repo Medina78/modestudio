@@ -1138,3 +1138,229 @@
         scroll-behavior: auto !important;
     }
 }
+/* =========================================
+   STYLE NOTES — EDITORIAL PARALLAX HERO
+========================================= */
+
+.ms-notes-page .notes-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 610px;
+    padding: 0;
+    overflow: hidden;
+    background: #c995a5;
+    isolation: isolate;
+}
+
+.notes-hero-background {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.notes-hero-background img {
+    position: absolute;
+    top: -8%;
+    left: 0;
+    width: 100%;
+    height: 116%;
+    object-fit: cover;
+    object-position: center 45%;
+    will-change: transform;
+}
+
+.notes-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        90deg,
+        rgba(91, 48, 65, .70) 0%,
+        rgba(126, 69, 88, .43) 52%,
+        rgba(126, 69, 88, .14) 100%
+    );
+}
+
+.notes-hero-inner {
+    position: relative;
+    width: 100%;
+    min-height: 610px;
+    padding: 28px 7% 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.notes-hero-top,
+.notes-hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255,255,255,.45);
+}
+
+.notes-hero-bottom {
+    padding-top: 16px;
+    padding-bottom: 0;
+    border-top: 1px solid rgba(255,255,255,.45);
+    border-bottom: 0;
+}
+
+.notes-hero-top .notes-eyebrow,
+.notes-hero-edition,
+.notes-hero-bottom {
+    color: #fffaf7;
+}
+
+.notes-hero-edition {
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.notes-hero-content {
+    max-width: 650px;
+    margin: 45px 0;
+}
+
+.notes-hero-content > .notes-eyebrow {
+    color: #ffe7ed;
+}
+
+.notes-hero h1 {
+    color: #fffaf7;
+    font-size: clamp(58px, 7vw, 88px);
+    line-height: 1.02;
+    letter-spacing: -2px;
+}
+
+.notes-hero h1 em {
+    color: #f4c4d4;
+}
+
+.notes-hero-content > p {
+    max-width: 430px;
+    color: rgba(255,250,247,.93);
+}
+
+.notes-hero-button {
+    background: #fffaf7;
+    color: #946174;
+}
+
+.notes-hero-button:hover {
+    background: var(--notes-pink-dark);
+    color: white;
+}
+
+.notes-hero-decoration {
+    right: 7%;
+    bottom: 105px;
+    color: #fff1f3;
+    font-size: 48px;
+}
+
+/* HERO FLOAT IN */
+
+.notes-hero-top,
+.notes-hero-content,
+.notes-hero-bottom,
+.notes-hero-decoration {
+    opacity: 0;
+    animation: notesHeroFloatIn .95s ease forwards;
+}
+
+.notes-hero-content {
+    animation-delay: .2s;
+}
+
+.notes-hero-bottom {
+    animation-delay: .4s;
+}
+
+.notes-hero-decoration {
+    animation-delay: .55s;
+}
+
+@keyframes notesHeroFloatIn {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    .ms-notes-page .notes-hero,
+    .notes-hero-inner {
+        min-height: 570px;
+    }
+
+    .notes-hero-inner {
+        padding: 23px 6%;
+    }
+
+    .notes-hero h1 {
+        font-size: clamp(52px, 12vw, 68px);
+    }
+
+    .notes-hero-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(91,48,65,.76),
+            rgba(126,69,88,.37)
+        );
+    }
+
+    .notes-hero-edition {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .notes-hero-bottom {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .notes-hero-decoration {
+        right: 6%;
+        bottom: 95px;
+        font-size: 35px;
+    }
+}
+
+/* =========================================
+   STYLE NOTES — SCROLL REVEAL
+========================================= */
+
+.ms-notes-page .notes-reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition:
+        opacity .85s ease,
+        transform .85s cubic-bezier(.22, 1, .36, 1);
+}
+
+.ms-notes-page .notes-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ms-notes-page .notes-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

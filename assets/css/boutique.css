@@ -1,0 +1,695 @@
+
+/* =========================================================
+   MODESTUDIO — THE BOUTIQUE
+   Shared editorial styling for Magazines & Accessories
+========================================================= */
+
+:root {
+    --bt-ink: #382d32;
+    --bt-muted: #88777d;
+    --bt-rose: #d9a6b4;
+    --bt-rose-dark: #a96e80;
+    --bt-blush: #f5e5e8;
+    --bt-paper: #fffaf7;
+    --bt-cream: #f5eee7;
+    --bt-line: rgba(169, 110, 128, .22);
+    --bt-shadow: 0 18px 45px rgba(91, 57, 69, .09);
+    --bt-serif: "Cormorant Garamond", Georgia, serif;
+    --bt-sans: "DM Sans", Arial, sans-serif;
+}
+
+.ms-boutique-page,
+.ms-magazine-page,
+.ms-accessories-page {
+    color: var(--bt-ink);
+    background: var(--bt-paper);
+    font-family: var(--bt-sans);
+    overflow: hidden;
+}
+
+.ms-boutique-page *,
+.ms-magazine-page *,
+.ms-accessories-page * {
+    box-sizing: border-box;
+}
+
+.ms-boutique-page a,
+.ms-magazine-page a,
+.ms-accessories-page a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.ms-bt-container {
+    width: min(1180px, 88%);
+    margin-inline: auto;
+}
+
+.ms-bt-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--bt-rose-dark);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .23em;
+    text-transform: uppercase;
+}
+
+.ms-bt-eyebrow::before {
+    content: "✧";
+    font-size: 14px;
+}
+
+.ms-bt-kicker {
+    color: var(--bt-muted);
+    font-size: 10px;
+    letter-spacing: .18em;
+    line-height: 1.8;
+    text-transform: uppercase;
+}
+
+.ms-bt-heading {
+    margin: 14px 0;
+    font-family: var(--bt-serif);
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 500;
+    letter-spacing: -.045em;
+    line-height: .98;
+}
+
+.ms-bt-heading em {
+    color: var(--bt-rose-dark);
+    font-weight: 400;
+}
+
+.ms-bt-description {
+    max-width: 560px;
+    color: var(--bt-muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+.ms-bt-button {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+    padding: 0 23px;
+    border: 1px solid var(--bt-rose-dark);
+    background: var(--bt-rose-dark);
+    color: white !important;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    transition: .35s ease;
+}
+
+.ms-bt-button:hover {
+    transform: translateY(-4px);
+    background: var(--bt-ink);
+    border-color: var(--bt-ink);
+    box-shadow: 0 12px 24px rgba(56, 45, 50, .14);
+}
+
+.ms-bt-button--outline {
+    background: transparent;
+    color: var(--bt-rose-dark) !important;
+}
+
+.ms-bt-button--outline:hover {
+    background: var(--bt-rose-dark);
+    color: white !important;
+}
+
+/* HERO */
+
+.ms-bt-hero {
+    position: relative;
+    display: grid;
+    min-height: 510px;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    background:
+        radial-gradient(circle at 10% 15%, rgba(255,255,255,.9), transparent 30%),
+        linear-gradient(120deg, #f8e9eb, #f4e9e1 58%, #ead4d8);
+}
+
+.ms-bt-hero::before,
+.ms-bt-hero::after {
+    position: absolute;
+    color: rgba(169, 110, 128, .22);
+    font-family: var(--bt-serif);
+    pointer-events: none;
+}
+
+.ms-bt-hero::before {
+    content: "✧";
+    top: 48px;
+    left: 7%;
+    font-size: 65px;
+}
+
+.ms-bt-hero::after {
+    content: "MODESTUDIO";
+    right: -25px;
+    bottom: 28px;
+    font-size: 11px;
+    letter-spacing: .45em;
+    writing-mode: vertical-rl;
+}
+
+.ms-bt-hero-copy {
+    position: relative;
+    z-index: 2;
+    width: min(540px, 88%);
+    margin-left: max(8%, calc((100vw - 1180px) / 2));
+    padding: 70px 0;
+    animation: bt-rise .8s ease both;
+}
+
+.ms-bt-hero-copy .ms-bt-heading {
+    font-size: clamp(52px, 6.4vw, 86px);
+}
+
+.ms-bt-hero-copy .ms-bt-description {
+    margin: 20px 0 27px;
+}
+
+.ms-bt-hero-image {
+    position: relative;
+    height: 430px;
+    margin: 40px 9% 40px 0;
+    overflow: hidden;
+    background: var(--bt-blush);
+    box-shadow: 18px 18px 0 rgba(255,255,255,.45);
+}
+
+.ms-bt-hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .9s cubic-bezier(.2,.7,.2,1);
+}
+
+.ms-bt-hero-image:hover img {
+    transform: scale(1.055);
+}
+
+.ms-bt-image-caption {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    padding: 9px 13px;
+    background: rgba(255,250,247,.9);
+    color: var(--bt-rose-dark);
+    font-size: 8px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+}
+
+/* TICKER */
+
+.ms-bt-ticker {
+    overflow: hidden;
+    padding: 15px 0;
+    border-block: 1px solid var(--bt-line);
+    background: #fffdfb;
+}
+
+.ms-bt-ticker-track {
+    display: flex;
+    width: max-content;
+    gap: 35px;
+    animation: bt-ticker 32s linear infinite;
+}
+
+.ms-bt-ticker-track span {
+    color: var(--bt-rose-dark);
+    font-family: var(--bt-serif);
+    font-size: 19px;
+    font-style: italic;
+    white-space: nowrap;
+}
+
+.ms-bt-ticker-track span::after {
+    content: " ✧ ";
+    padding-left: 35px;
+    color: var(--bt-rose);
+}
+
+/* INTRO */
+
+.ms-bt-intro {
+    padding: 95px 0 75px;
+    text-align: center;
+}
+
+.ms-bt-intro .ms-bt-description {
+    margin: 15px auto 0;
+}
+
+.ms-bt-intro-mark {
+    display: block;
+    margin-bottom: 17px;
+    color: var(--bt-rose);
+    font-size: 24px;
+}
+
+/* SECTION HEADERS */
+
+.ms-bt-section {
+    padding: 65px 0 90px;
+}
+
+.ms-bt-section-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.ms-bt-section-head h2 {
+    margin: 8px 0 0;
+    font-family: var(--bt-serif);
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 500;
+    line-height: 1;
+}
+
+.ms-bt-section-head p {
+    max-width: 360px;
+    margin: 0;
+    color: var(--bt-muted);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+/* MAGAZINE GRID */
+
+.ms-bt-magazine-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 27px 20px;
+}
+
+.ms-bt-magazine-card {
+    min-width: 0;
+    padding: 11px;
+    border: 1px solid var(--bt-line);
+    background: white;
+    transition: transform .4s ease, box-shadow .4s ease, border-color .4s ease;
+}
+
+.ms-bt-magazine-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--bt-rose);
+    box-shadow: var(--bt-shadow);
+}
+
+.ms-bt-magazine-cover {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    background: var(--bt-cream);
+}
+
+.ms-bt-magazine-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .7s ease, filter .7s ease;
+}
+
+.ms-bt-magazine-card:hover .ms-bt-magazine-cover img {
+    transform: scale(1.06);
+    filter: saturate(1.08);
+}
+
+.ms-bt-issue-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 7px 10px;
+    background: rgba(255,250,247,.92);
+    color: var(--bt-rose-dark);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+
+.ms-bt-card-copy {
+    padding: 17px 7px 9px;
+}
+
+.ms-bt-card-copy .ms-bt-kicker {
+    font-size: 8px;
+}
+
+.ms-bt-card-copy h3 {
+    margin: 7px 0 5px;
+    font-family: var(--bt-serif);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.ms-bt-card-copy p {
+    margin: 0;
+    color: var(--bt-muted);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.ms-bt-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 13px;
+    color: var(--bt-rose-dark) !important;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+}
+
+.ms-bt-card-link span {
+    transition: transform .3s ease;
+}
+
+.ms-bt-card-link:hover span {
+    transform: translateX(5px);
+}
+
+/* ACCESSORY COLLECTION CARDS */
+
+.ms-bt-collection-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.ms-bt-collection-card {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--bt-cream);
+}
+
+.ms-bt-collection-image {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+}
+
+.ms-bt-collection-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s ease;
+}
+
+.ms-bt-collection-card:hover .ms-bt-collection-image img {
+    transform: scale(1.07);
+}
+
+.ms-bt-collection-copy {
+    padding: 20px 19px 22px;
+    background: #fffaf7;
+}
+
+.ms-bt-collection-copy h3 {
+    margin: 0 0 7px;
+    font-family: var(--bt-serif);
+    font-size: 29px;
+    font-weight: 500;
+}
+
+.ms-bt-collection-copy p {
+    margin: 0;
+    color: var(--bt-muted);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+/* EDITORIAL QUOTE */
+
+.ms-bt-quote {
+    position: relative;
+    padding: 80px 20px;
+    background: var(--bt-blush);
+    text-align: center;
+}
+
+.ms-bt-quote::before,
+.ms-bt-quote::after {
+    position: absolute;
+    color: rgba(169,110,128,.3);
+    font-family: var(--bt-serif);
+    font-size: 65px;
+}
+
+.ms-bt-quote::before {
+    content: "“";
+    top: 20px;
+    left: 10%;
+}
+
+.ms-bt-quote::after {
+    content: "”";
+    right: 10%;
+    bottom: 0;
+}
+
+.ms-bt-quote blockquote {
+    max-width: 750px;
+    margin: 0 auto 17px;
+    font-family: var(--bt-serif);
+    font-size: clamp(30px, 4.5vw, 54px);
+    font-style: italic;
+    line-height: 1.12;
+}
+
+.ms-bt-quote p {
+    margin: 0;
+    color: var(--bt-rose-dark);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+}
+
+/* EDITORIAL FEATURE */
+
+.ms-bt-feature {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+    padding: 85px 0;
+}
+
+.ms-bt-feature-image {
+    height: 420px;
+    overflow: hidden;
+    background: var(--bt-cream);
+}
+
+.ms-bt-feature-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s ease;
+}
+
+.ms-bt-feature-image:hover img {
+    transform: scale(1.05);
+}
+
+.ms-bt-feature-copy h2 {
+    margin: 13px 0;
+    font-family: var(--bt-serif);
+    font-size: clamp(40px, 5vw, 65px);
+    font-weight: 500;
+    line-height: .98;
+}
+
+.ms-bt-feature-copy p {
+    margin: 15px 0 25px;
+    color: var(--bt-muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* SMALL DETAILS */
+
+.ms-bt-bottom-note {
+    padding: 25px 15px;
+    border-top: 1px solid var(--bt-line);
+    color: var(--bt-muted);
+    font-size: 8px;
+    letter-spacing: .18em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.ms-bt-bottom-note span {
+    padding: 0 8px;
+    color: var(--bt-rose-dark);
+}
+
+/* ANIMATIONS */
+
+@keyframes bt-rise {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bt-ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ms-boutique-page *,
+    .ms-magazine-page *,
+    .ms-accessories-page *,
+    .ms-boutique-page *::before,
+    .ms-magazine-page *::before,
+    .ms-accessories-page *::before {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 950px) {
+    .ms-bt-magazine-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ms-bt-hero {
+        min-height: 430px;
+    }
+
+    .ms-bt-hero-image {
+        height: 350px;
+    }
+
+    .ms-bt-feature {
+        gap: 32px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 680px) {
+    .ms-bt-container {
+        width: 90%;
+    }
+
+    .ms-bt-hero {
+        grid-template-columns: 1fr;
+        padding-top: 15px;
+    }
+
+    .ms-bt-hero-copy {
+        width: 88%;
+        margin: 0 auto;
+        padding: 55px 0 25px;
+    }
+
+    .ms-bt-hero-copy .ms-bt-heading {
+        font-size: clamp(48px, 13vw, 68px);
+    }
+
+    .ms-bt-hero-image {
+        height: 300px;
+        margin: 0 7% 35px;
+    }
+
+    .ms-bt-hero::after {
+        display: none;
+    }
+
+    .ms-bt-intro {
+        padding: 65px 0 45px;
+    }
+
+    .ms-bt-section {
+        padding: 45px 0 60px;
+    }
+
+    .ms-bt-section-head {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .ms-bt-magazine-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px 12px;
+    }
+
+    .ms-bt-magazine-card {
+        padding: 7px;
+    }
+
+    .ms-bt-card-copy {
+        padding: 12px 5px 7px;
+    }
+
+    .ms-bt-card-copy h3 {
+        font-size: 20px;
+    }
+
+    .ms-bt-collection-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 13px;
+    }
+
+    .ms-bt-collection-copy {
+        padding: 14px 12px;
+    }
+
+    .ms-bt-collection-copy h3 {
+        font-size: 23px;
+    }
+
+    .ms-bt-feature {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 55px 0;
+    }
+
+    .ms-bt-feature-image {
+        height: 300px;
+    }
+
+    .ms-bt-quote {
+        padding: 65px 22px;
+    }
+
+    .ms-bt-quote::before {
+        left: 3%;
+    }
+
+    .ms-bt-quote::after {
+        right: 3%;
+    }
+}
+
+@media (max-width: 390px) {
+    .ms-bt-collection-grid {
+        grid-template-columns: 1fr;
+    }
+}
